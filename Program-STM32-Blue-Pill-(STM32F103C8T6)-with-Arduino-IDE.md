@@ -183,13 +183,11 @@ Once the sketch is successfully uploaded, the blue LED should blink at 0.1 secon
 ## 3. USB to 3.3V TTL adapter (Windows only)
 *NOTE: Using USB to 3.3V TTL adapter to program the board will erase the Arduino bootloader.*
 
-### Install STM32CubeProg
-Follow the instructions above to install STM32CubeProg.
-
 ### Wiring
 Follow the wiring digram below to connect the STM32 Blue Pill to USB to 3.3V TTL adapter.
 <html>
 <body>
+
 <!--StartFragment-->
 
 STM32 Blue Pill | USB to 3.3V TTL Adapter
@@ -210,19 +208,19 @@ Connect the adapter to your computer. **NOTE: Do not connect STM32 Blue Pill to 
 Setup Arduino IDE  
 Follow instructions above to install the STM32 Add-on to Arduino IDE.
 
-Set the Upload method to **STM32CubeProgrammer (Serial)**
+Set the Upload method to **(Serial)**
 
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/e4c88a6c-b270-45b0-aed2-f4519c78fb6d)
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/cd3e2288-760a-4614-b0d1-656445d8fe37)
 
 These are your Tool configurations:
 
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/c7d0b7a5-7e67-485e-b315-bd355d24e257)
+![Screenshot (8)](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/d6927569-1a6f-4d8f-91e6-aafa6d822b15)
 
 ### Upload sketch
 Create a **LED blink sketch**.
 
-Set the STM32 Blue Pill to **bootloader mode** using both BOOT0 and NRST button.
+Set the STM32 Blue Pill to **bootloader mode** using both BOOT0 connected to 3.3V and Push NRST button to reboot the board.
 
 Click on the upload button to compile and upload the code to STM32 Blue Pill.
 
-Once the sketch is successfully uploaded, the blue LED should blink at 0.1 second interval.
+Once the sketch is successfully uploaded, the blue LED should blink at 0.1 second interval
