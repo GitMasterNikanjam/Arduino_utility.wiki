@@ -154,7 +154,7 @@ You should see the **Target information** panel in the bottom right corner.
 Now close the STM32CubeProg and start Arduino IDE.
 
 ### Setup Arduino IDE
-Follow instructions above to [install the STM32 Add-on to Arduino IDE](https://www.sgbotic.com/index.php?dispatch=pages.view&page_id=48#STM32core).
+Follow instructions above to **install the STM32 Add-on to Arduino IDE**.
 
 Select **Tools > USB Support**, select **None**
 
@@ -170,9 +170,9 @@ These are your Tool configurations:
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/bcac7522-831e-4ae0-93b6-7fbf722518e6)
 
 ### Upload sketch
-Create a [LED blink sketch](https://www.sgbotic.com/index.php?dispatch=pages.view&page_id=48#ledblinksketch).
+Create a **LED blink sketch**.
 
-Set the STM32 Blue Pill to [bootloader mode](https://www.sgbotic.com/index.php?dispatch=pages.view&page_id=48#bootloader) using both BOOT0 and NRST button
+Set the STM32 Blue Pill to **bootloader mode** using both BOOT0 and NRST button
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/2233cf42-62df-453f-817c-74b7f334e87c)
 
@@ -184,11 +184,10 @@ Once the sketch is successfully uploaded, the blue LED should blink at 0.1 secon
 *NOTE: Using USB to 3.3V TTL adapter to program the board will erase the Arduino bootloader.*
 
 ### Install STM32CubeProg
-Follow the instructions above to [install STM32CubeProg](https://www.sgbotic.com/index.php?dispatch=pages.view&page_id=48#STM32CubeProg) to your computer.
+Follow the instructions above to install STM32CubeProg.
 
 ### Wiring
-Follow the wiring digram below to connect the STM32 Blue Pill to [USB to 3.3V TTL adapter](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=765):
-
+Follow the wiring digram below to connect the STM32 Blue Pill to USB to 3.3V TTL adapter.
 <html>
 <body>
 <!--StartFragment-->
@@ -209,7 +208,7 @@ A9 | TX
 Connect the adapter to your computer. **NOTE: Do not connect STM32 Blue Pill to computer via Type-C cable.**
 
 Setup Arduino IDE  
-Follow instructions above to install the [STM32 Add-on to Arduino IDE](https://www.sgbotic.com/index.php?dispatch=pages.view&page_id=48#STM32core).
+Follow instructions above to install the STM32 Add-on to Arduino IDE.
 
 Set the Upload method to **STM32CubeProgrammer (Serial)**
 
