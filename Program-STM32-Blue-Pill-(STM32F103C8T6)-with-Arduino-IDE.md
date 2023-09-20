@@ -20,7 +20,7 @@ Mac OSX: https://www.arduino.cc/en/Guide/MacOSX
 In your Arduino IDE, go to **File > Preferences**   
 Add the URL below to **Additional Board Manager URLs** text box:  
 
-``` https://github.com/stm32duino/BoardManagerFiles/raw/master/STM32/package_stm_index.json ```
+``` http://dan.drown.org/stm32duino/package_STM32duino_index.json ```
 
 If the text box is not empty, you can separate the URLs with a comma.  
 
@@ -38,7 +38,7 @@ There are a few megabytes of data to download and install, so be patient.
 
 Once the installation is completed, quit and restart the Arduino IDE.
 <a name="sec1"></a>
-## 1. Arduino bootloader (Windows & Mac OSX)
+## 1. Arduino bootloader for program through USB Port (Windows & Mac OSX)
 The STM32 Blue Pill is pre-flashed with Arduino bootloader which allows you to download the sketch through the Type-C connector.
 
 *NOTE: Using JLink / ST-Link dongle or USB to 3.3V TTL adapter to program the board will erase this bootloader.*
@@ -51,17 +51,83 @@ The STM32 Blue Pill comes with a micro USB port but it does not contain the Ardu
 Before we move ahead, let us list the hardware components and the software packages that will be required for this guide.
 
 ### Hardware Required
-STM32F103C8 Board
-USB-TTL Converter
-Connecting Wires
-Breadboard
-1.5k ohm resistor (if required)
+STM32F103C8 Board  
+USB-TTL Converter   
+Connecting Wires  
+Breadboard  
+1.5k ohm resistor (if required)  
 
 ### Software Required
 
 [STM32 Flash Loader (Download from this link)](https://www.st.com/en/development-tools/flasher-stm32.html)  
 [STM32duino Bootloader generic_boot20_pc13.bin (Download from this link)](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/blob/master/binaries/generic_boot20_pc13.bin)  
 [STM32 USB Mini Driver (Download from this link)](https://codeload.github.com/rogerclarkmelbourne/Arduino_STM32/zip/794d078de080054ea39095f8980bdcc2de9f3020)  
+
+### Circuit Setup to Flash Boot Loader
+In order to successfully flash the boot loader we will have to first connect our STM32 Blue Pill with a USB-TTL converter/FTDI programmer. Follow the table below to connect the two devices.
+
+<html>
+<body>
+<!--StartFragment-->
+
+USB-TTL Converter | STM32 Blue Pill
+-- | --
+VCC | 3.3V
+GND | GND
+RX | PA9
+TX | PA10
+
+<!--EndFragment-->
+</body>
+</html>
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/a1659c5b-e28b-47e2-acf9-6a2c01b6a54a)
+
+### Upload Maple Bootloader to STM32 Blue Pill
+After connecting your STM32 Blue Pill with a USB to TTL converter, let us show you the process to upload the maple boot loader to our Blue Pill.
+
+First connect STM32 Blue with USB to TTL converter as shown in the circuit diagram above. Make sure to  move the BOOT jumper from 0 to 1 to enable the microcontroller to go into programming mode. Now plug the USB to TTL converter in your computer.
+
+Next, make sure you have downloaded the [STM32duino Bootloader generic_boot20_pc13.bin (Download from this link)](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/blob/master/binaries/generic_boot20_pc13.bin) file from this link.
+Now, download the [STM32 Flash Loader (Download from this link)](https://www.st.com/en/development-tools/flasher-stm32.html)
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/30f7c67b-ab21-4db2-a679-6080f1027b45)
+
+Download the STM32 flasher by first accepting the license agreement, registering your account on my.st.com and then you will get the download link on your email.
+
+Open the STM32 flasher. It will detect the COM port through which the USB to TTL converter is connected. You can even confirm the COM port through the Device Manger. In our case it is COM5. Click ‘Next’ to proceed further.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/c6a7f96d-fb44-4be9-b40e-d92c7e97ee82)
+
+As our connections are proper, hence target is readable message appears. Click ‘Next’ to proceed further.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/5e37c15c-689b-4d84-888e-a45a56709c0f)
+
+The target is automatically detected. Click ‘Next.’
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/8aec563c-242c-400d-b622-6830ecbc86ea)
+
+Now select the ‘Download to device’ option and click the box with the three dots highlighted below:
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/68b87fa7-5d81-4a85-a500-0ba3c33b502f)
+
+Select the generic_boot20_pc13.bin file that we previously download from its saved location. Then, click ‘Next’ to procced further.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/3132a363-4daf-4240-b848-7d5758897bd2)
+
+The download process will start shortly.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/9552b472-1d73-4f92-af5d-4b4e682dc8cd)
+
+After the STM32 is successfully flashed with the boot loader, you will view the success message. Now click the ‘Close’ button.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/56718f14-09b1-4e7d-9ac1-dbd09e4d9f75)
+
+Now lets move to the next step. We will now have to setup our Arduino IDE for STM32 Blue Pill programming as well as install the required drivers.
+
+Remove the USB-TTL converter from the STM32 Blue Pill and plug the Blue Pill using the USB port.
+Setting up Arduino IDE for STM32
+We will use Arduino IDE to program our STM32 Blue Pill using the micro USB port. Thus, you should have the latest version of Arduino IDE.
 
 <a name="sec2"></a>
 ## 2. STMCUBE Programmer (Windows only)
