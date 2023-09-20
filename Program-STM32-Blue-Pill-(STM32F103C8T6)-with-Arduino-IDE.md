@@ -3,7 +3,7 @@
 There are several ways to program the STM32 Blue Pill with Arduino IDE - some require external hardware, others just need an USB cable. In the following guide, we will cover three common methods of downloading the sketch in Arduino IDE:
 
 [Arduino HID bootloader](#sec1)   
-[ST-Link compatible emulator and programmer](#sec2)   
+[STMCUBE programmer Software](#sec2)   
 [USB to 3.3V TTL adapter](#sec3)   
 
 So roll up our sleeves and get started.
@@ -96,9 +96,14 @@ Click on the upload button to compile and upload the code to STM32 Blue Pill.
 You should see the blue LED blink at 0.1 second interval.
 
 <a name="sec2"></a>
-## 2. STM32 Emulator And Programmer Dongle (Windows only)
+## 2. STMCUBE Programmer (Windows only)
 
+This method just used when the compiled binary of arduino code existed. 
 *NOTE: Using JLink / ST-Link dongle to program the board will erase the Arduino bootloader.*
+
+For Export compiled binary code in arduino got to **Sketch -> Export Compile Binary**
+
+![Screenshot (9)](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/ebdfba5a-e085-4e8d-8077-2553a8aad6a5)
 
 ### Install STM32CubeProg
 Download and install STM32CubeProg from ST.com: https://www.st.com/en/development-tools/stm32cubeprog.html
@@ -108,8 +113,6 @@ Download and install STM32CubeProg from ST.com: https://www.st.com/en/developmen
 Start the STM32CubeProg. It will look like this:   
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/3959016b-be0a-420d-85b0-19b377caf934)   
-
-Close the STM32CubeProg.
 
 ### Connect STM32 Blue Pill to ST-Link compatible Emulator And Programmer dongle
 Follow the wiring diagram below to connect the STM32 Blue Pill to ST-Link compatible Emulator And Programmer dongle.
@@ -134,13 +137,6 @@ DIO | SWDIO
 Connect the dongle to your computer. **NOTE: Do not connect STM32 Blue Pill to computer via Type-C USB cable.**
 
 
-Set the STM32 Blue Pill to bootloader mode using both BOOT0 and NRST button:  
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/4bcc248d-9510-4557-b445-5c181663d462)  
-
-- press and hold the BOOT0 button
-- press and release NRST (reset) button to power cycle the processor
-- release BOOT0 button
-
 Start the STM32CubeProg. In the top right corner, below the **Not Connected** message, find the dropdown to the left of the **Connect** button
 
 Select **ST-Link** and Click **Connect** button.
@@ -151,34 +147,12 @@ You should see the **Target information** panel in the bottom right corner.
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/34861347-43dc-4b55-a153-22168f7e2bd8)
 
-Now close the STM32CubeProg and start Arduino IDE.
+Select binary file path and click on start programming.
 
-### Setup Arduino IDE
-Follow instructions above to **install the STM32 Add-on to Arduino IDE**.
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/08fadc67-2444-4ad9-92da-11a8ebac01dc)
 
-Select **Tools > USB Support**, select **None**
+Now The application can run on Bluepill board. 
 
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/4b482e03-5ede-4add-878d-b2f4f90fcd48)
-
-Set the Upload method to **STM32CubeProgrammer(SWD)**
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/39efe3be-885e-448e-8a21-b44ae78a6367)
-
-These are your Tool configurations:
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/bcac7522-831e-4ae0-93b6-7fbf722518e6)
-
-### Upload sketch
-Create a **LED blink sketch**.
-
-Set the STM32 Blue Pill to **bootloader mode** using both BOOT0 and NRST button
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/2233cf42-62df-453f-817c-74b7f334e87c)
-
-Click on the upload button to compile and upload the code to STM32 Blue Pill. The uploading speed of using ST_Link dongle is significantly faster than the Arduino bootloader.
-
-Once the sketch is successfully uploaded, the blue LED should blink at 0.1 second interval.
 <a name="sec3"></a>
 ## 3. USB to 3.3V TTL adapter (Windows only)
 *NOTE: Using USB to 3.3V TTL adapter to program the board will erase the Arduino bootloader.*
