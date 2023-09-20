@@ -98,7 +98,11 @@ You should see the blue LED blink at 0.1 second interval.
 <a name="sec2"></a>
 ## 2. STMCUBE Programmer (Windows only)
 
-This method just used when the compiled binary of arduino code existed. 
+There are many software programmer eg (CUBE Programmer, STLINK Utility, STLINK flashloader).
+it can choose any software to upload binary code to STM microcontroller.
+at this, we want introduce use STMCUBE Programmer software for upload custom binary code that exported from arduino ide.
+
+This method just used when the compiled binary of arduino code existed.   
 *NOTE: Using JLink / ST-Link dongle to program the board will erase the Arduino bootloader.*
 
 For Export compiled binary code in arduino got to **Sketch -> Export Compile Binary**
