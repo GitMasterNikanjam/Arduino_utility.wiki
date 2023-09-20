@@ -2,7 +2,7 @@
 
 There are several ways to program the STM32 Blue Pill with Arduino IDE - some require external hardware, others just need an USB cable. In the following guide, we will cover three common methods of downloading the sketch in Arduino IDE:
 
-[Arduino HID bootloader](#sec1)   
+[Arduino bootloader for program through USB Port](#sec1)   
 [STMCUBE programmer Software](#sec2)   
 [USB to 3.3V TTL adapter](#sec3)   
 
@@ -43,57 +43,25 @@ The STM32 Blue Pill is pre-flashed with Arduino bootloader which allows you to d
 
 *NOTE: Using JLink / ST-Link dongle or USB to 3.3V TTL adapter to program the board will erase this bootloader.*
 
-### Setup Arduino IDE
-Connect STM32 Blue Pill to your computer USB port.
+we will learn how to program STM32 Blue Pill through USB port by uploading Bootloader to the board. It is a step by step guide which will help you to install STM32 Bootloader and then program your Blue Pill through the micro USB port using Arduino IDE.
 
-From the **Tools > Board > STM32 Board**, select **Generic STM32F1 series**  
+The STM32 Blue Pill comes with a micro USB port but it does not contain the Arduino ready boot loader. Therefore, we use USB-TTL converter to upload code as the board is not discoverable if connected through the USB port. Moreover, as seen in previous STM32 Blue Pill tutorials, in order to successfully upload code we had to move the BOOT jumper from 0 to 1 to enable the microcontroller to go into programming mode. Therefore, in order to utilize the USB port of Blue Pill ad upload code just like with other microcntrollers like Arduino, ESP32 etc. we will install the bootloader. Follow this step by step guide to successfully blink the onboard LED of your Blue Pill with Arduino IDE through the micro USB port.
 
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/85570a94-ce8f-4e54-8955-67cc194f4902)  
+### Prerequisites
+Before we move ahead, let us list the hardware components and the software packages that will be required for this guide.
 
-Select **Tools > Board Part Number > Blue Pill F103C8**
+### Hardware Required
+STM32F103C8 Board
+USB-TTL Converter
+Connecting Wires
+Breadboard
+1.5k ohm resistor (if required)
 
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/ba7c9454-6cf6-4f2f-a1f1-a2ff7cf73e83)
+### Software Required
 
-Under **USB Support**, select **CDC (generic "Serial" supersede U(S)ART)**
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/ef68dfcf-c043-46af-9f5c-9b7871ef8e3a)
-
-Under **Upload method**, select **HID Bootloader 2.2**
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/2ccea596-1f82-4b0e-a8ea-81e1359bd757)
-
-Finally select COM port that is assigned to the STM32 Blue Pill. For Windows, you can check the assigned COM port in Device Manager.
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/513d690e-ee88-4d96-9cdb-a0f09802f25e)
-
-These are your Tool configurations:
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/94a75a5d-60d0-480a-a69f-e98e8cb27a58)
-
-### Upload sketch 
-Create new sketch and copy / paste the code below:
-
-```cpp
-/*
-  Blink onboard LED at 0.1 second interval
-*/
-void setup() {
-  // initialize digital pin PB2 as an output.
-  pinMode(PB2, OUTPUT); // LED connect to pin PB2
-}
-void loop() {
-  digitalWrite(PB2, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(100);               // wait for 100mS
-  digitalWrite(PB2, LOW);    // turn the LED off by making the voltage LOW
-  delay(100);               // wait for 100mS
-}
-```
-
-Click on the upload button to compile and upload the code to STM32 Blue Pill.
-
-![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/8e25572c-9dd0-4a74-9a6a-7d5d349a5b2d)
-
-You should see the blue LED blink at 0.1 second interval.
+[STM32 Flash Loader (Download from this link)](https://www.st.com/en/development-tools/flasher-stm32.html)  
+[STM32duino Bootloader generic_boot20_pc13.bin (Download from this link)](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/blob/master/binaries/generic_boot20_pc13.bin)  
+[STM32 USB Mini Driver (Download from this link)](https://codeload.github.com/rogerclarkmelbourne/Arduino_STM32/zip/794d078de080054ea39095f8980bdcc2de9f3020)  
 
 <a name="sec2"></a>
 ## 2. STMCUBE Programmer (Windows only)
