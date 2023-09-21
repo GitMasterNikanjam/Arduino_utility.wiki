@@ -129,6 +129,99 @@ Remove the USB-TTL converter from the STM32 Blue Pill and plug the Blue Pill usi
 Setting up Arduino IDE for STM32
 We will use Arduino IDE to program our STM32 Blue Pill using the micro USB port. Thus, you should have the latest version of Arduino IDE.
 
+### Setting up Arduino IDE for STM32  
+We will use Arduino IDE to program our STM32 Blue Pill using the micro USB port. Thus, you should have the latest version of Arduino IDE.
+Additionally, you also need to install the STM32 plugin. First of all open your Arduino IDE and head over to File > Preferences and add the following link in the Additional Boards Manager URLs:
+
+``` http://dan.drown.org/stm32duino/package_STM32duino_index.json ```
+
+Now head over to **Tools > Board > Board Manager**. Type ‘STM32F1’ in the search bar and press enter. Install the board package highlighted below:  
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/69d75514-cb1f-48db-906a-f6241795df68)
+
+After the installation is complete, you will be able to view STM32F1 Boards in **Tools > Boards**.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/c0615581-d653-48de-a2ba-b56ebe0259f2)
+
+Select ‘Generic STM32F103C series’ from the board section. The Upload method is “STM32duino bootloader.”
+Note that the USB port is still not discoverable at this moment. We have to install STM32 USB driver now in order for the port to be visible.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/5a84a2e3-b828-4a60-9bd1-9c108226045c)
+
+### Install STM32 USB Driver
+First of all download the [STM32 USB Mini Driver (Download from this link)](https://codeload.github.com/rogerclarkmelbourne/Arduino_STM32/zip/794d078de080054ea39095f8980bdcc2de9f3020). After the download is complete open the folder and navigate to **drivers > win > install_drivers**
+
+Click install_drivers and the Maple DFU and Serial drivers will start installing in the command prompt:
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/15756985-acd2-45f5-afe5-22e02f320942)
+
+After a few minutes, you can view that the Maple DFU driver is successfully installed.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/daf75508-3042-46e2-b764-0b477f3ba7d5)
+
+Likewise, the STM Serial driver is also successfully installed.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/32f1025e-bd4c-4dbe-a063-e4dd96957e2d)
+
+Now head over to Arduino IDE Tools > Port or Device Manager to check whether the port through which the STM32 Blue Pill is connected is visible or not. **Maple Mini** will be written in brackets along with the COM port.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/759796df-64af-48c7-b133-dff801678a02)
+
+**If the port is still not visible, solder a 1.5k ohm resistor between the Blue Pill’s 3.3V and PA12 pins.**
+
+### Program STM32 Blue Pill through the USB Port
+Now we are ready to program our STM32 Blue Pill directly through the USB port. Open Arduino IDE and head over to **File > Examples > A_STM32_Examples > Digital > Blink**
+
+The basic example sketch to toggle the onboard LED after every second will open up. For STM32 Blue Pill, the onboard LED is connected with PC13. Remember to change the LED pin configuration in code accordingly.
+
+/*
+  Blink
+  Turns on an LED on for one second, then off for one second, repeatedly.
+
+  Most Arduinos have an on-board LED you can control. On the Uno and
+  Leonardo, it is attached to digital pin 13. If you're unsure what
+  pin the on-board LED is connected to on your Arduino model, check
+  the documentation at http://arduino.cc
+
+  This example code is in the public domain.
+
+  modified 8 May 2014
+  by Scott Fitzgerald
+  
+  Modified by Roger Clark. www.rogerclark.net for Maple mini 25th April 2015 , where the LED is on PB1
+ 
+```CPP 
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin PB1 as an output.
+  pinMode(PC13, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(PC13, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);              // wait for a second
+  digitalWrite(PC13, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);              // wait for a second
+}
+```
+The following code sets PC13 to a high state for a second and then to a low state for a second. This occurs inside the infinite loop function hence causing the onboard LED to toggle after each second.
+
+### Demonstration
+Choose the correct board and COM port before uploading your code to the board.
+
+Therefore go to Tools > Board and select **Generic STM32F103C series**
+Then, go to Tools > Port and select the appropriate port through which your board is connected. In our case it is COM14
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/db90815e-dc41-42cc-9bc0-f5bc6d5b5ee3)
+
+Click on the upload button to upload the code to STM32 Blue Pill. Make sure that the BOOT jumper is present at 0. There is no need to move it to 1.
+The picture below shows a successful upload of code through the boot loader.
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/b79e69a3-77a6-4923-90ee-4d1340854142)
+
+After you have uploaded your code to the board, press its RST button. When you press the RST button, the onboard LED starts blinking.
+
 <a name="sec2"></a>
 ## 2. STMCUBE Programmer (Windows only)
 
