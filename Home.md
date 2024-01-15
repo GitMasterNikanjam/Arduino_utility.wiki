@@ -7,5 +7,5 @@
 [Program STM32 Blue Pill (STM32F103C8T6) with Arduino IDE](https://github.com/GitMasterNikanjam/Arduino_utility/wiki/Program-STM32-Blue-Pill-(STM32F103C8T6)-with-Arduino-IDE)
 
 ## ESP32
-[How to program ESP32 with Arduino IDE](https://github.com/GitMasterNikanjam/Arduino_utility/wiki/How-to-program-ESP32-with-Arduino-IDE)
-[ESP32 Board Development Guide](https://github.com/GitMasterNikanjam/Arduino_utility/wiki/ESP32-Board-Development-Guide)
+[How to program ESP32 with Arduino IDE](https://github.com/GitMasterNikanjam/Arduino_utility/wiki/How-to-program-ESP32-with-Arduino-IDE)    
+[ESP32 Board Development Guide](https://github.com/GitMasterNikanjam/Arduino_utility/wiki/ESP32-Board-Development-Guide)    
