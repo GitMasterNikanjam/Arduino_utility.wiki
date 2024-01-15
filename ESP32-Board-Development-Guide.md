@@ -1,5 +1,6 @@
 # ESP32 Dev Board CH340 USB-C
-This Board is equal to 
+This Board is Similar to ESP32-DevKit V1 board.
+
 ![ESP32-DEV-CH340-USBC-003](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/4f445f5c-f384-47f8-8955-a31912ca9a81)
 
 ## DESCRIPTION
