@@ -33,6 +33,10 @@ Extensive I/O: The board has a wide range of I/O pins and headers for connecting
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/1de719e1-70a6-490a-a499-71c719fda3ee)
 
+Schematics:  
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/6736c9a9-bd59-470e-b84e-bf2613db392d)
+
 ------------------------
 
 # DOIT ESP32 DEV KIT v1 
