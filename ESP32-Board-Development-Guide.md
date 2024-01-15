@@ -39,6 +39,8 @@ Schematics:
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/368011b8-a377-4c6a-b8eb-e6dbf60ddab7)
 
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/ad7af068-25df-4de3-8702-4eeedf6f4c07)
+
 ------------------------
 
 # DOIT ESP32 DEV KIT v1 
