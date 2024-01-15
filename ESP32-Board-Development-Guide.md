@@ -33,6 +33,8 @@ Extensive I/O: The board has a wide range of I/O pins and headers for connecting
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/1de719e1-70a6-490a-a499-71c719fda3ee)
 
+------------------------
+
 # DOIT ESP32 DEV KIT v1 
 
 ![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/3d23b630-b6ac-4ae6-8eec-daa2a97a92b5)
@@ -95,3 +97,9 @@ The DoIt ESP32 DevKit V1 features a comprehensive pinout that caters to a wide r
 11- **VP/VN:** These are the pins for the internal hall effect sensor.    
 12- **USB-to-UART Bridge:** This feature is crucial for programming the ESP32 using a USB cable and also for serial communication with a computer or other USB host devices.     
 This board’s flexibility with various protocols and interfaces makes it ideal for a wide range of IoT and embedded system applications.     
+
+Schematics Of Board:  
+
+![image](https://github.com/GitMasterNikanjam/Arduino_utility/assets/19185155/ba322732-23ea-4f60-a0e0-2422afb43902)
+
+------------------------------------
